@@ -36,8 +36,11 @@ public class PlayerInteractionHandler : MonoBehaviour
             }
         }
         foreach (var interactable in interactables) {
-            interactable.Interact();
-            _timer = 0;
+            Type type = interactable.GetType();
+            if (type != typeof(Grass)) {
+                interactable.Interact();
+                _timer = 0;
+            } 
         }
     }
     private void OnTriggerEnter(Collider other) {

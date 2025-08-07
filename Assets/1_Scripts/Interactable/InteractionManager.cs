@@ -1,5 +1,6 @@
 using UnityEngine;
 using Zenject;
+using static UnityEditor.PlayerSettings;
 
 public class InteractionManager : MonoBehaviour
 {
@@ -48,7 +49,7 @@ public class InteractionManager : MonoBehaviour
                     _inventoryManager.SpendMoney(upgrageValue);
                     _playerInteractionHandler.UpgrageTool();
                     _playerUIContorller.PlayCollectAnimation(pos,typeOfItem);
-                    _upgradeDeskHandler.ChangePrice(1);
+                    _upgradeDeskHandler.ChangePrice(5 * _playerInteractionHandler.ToolLvl);
                     // Upgrade cutter
                     break;
             }
@@ -65,6 +66,7 @@ public class InteractionManager : MonoBehaviour
                     _inventoryManager.SellGrass(sellValue);
                     _playerAudioController.PlayCahsBoxSound();
                     _playerUIContorller.PlayCollectAnimation(pos, typeOfItem);
+
                     _unitsManager.NextCustomer();
                     //Add Money
                     break;
@@ -73,42 +75,44 @@ public class InteractionManager : MonoBehaviour
         
         // Debug.Log("Interaction Manager");
    }
-    public void ManageInteraction(int value, TypeOfItem typeOfItem) {
-        switch (typeOfItem) {
-            case TypeOfItem.Grass: {
-                    //_playerAudioController.PlayCutGrassSound();
-                    //_playerAnimationContorller.CutGrass();
-                    //_inventoryManager.AddGrass(value);
-                    //_playerUIContorller.PlayCollectAnimation(pos, typeOfItem);
-                    ////Add Grass to the inventory
-                    break;
-                }
-            case TypeOfItem.Upgrade: {
-                    // Remove money
-                    int upgrageValue = 5 * _playerInteractionHandler.ToolLvl;
-                    if (_inventoryManager.Money < upgrageValue)
-                        break;
-                    _playerAudioController.PlayUpgradeSound();
-                    _inventoryManager.SpendMoney(upgrageValue);
-                    _playerInteractionHandler.UpgrageTool();
-                    _playerUIContorller.PlayCollectAnimation(_playerInteractionHandler.transform.position, typeOfItem);
-                    _upgradeDeskHandler.ChangePrice(5 * _playerInteractionHandler.ToolLvl);
-                    // Upgrade cutter
-                    break;
-                }
-            case TypeOfItem.Casscashbox: {
-                    ////Remove Grass
-                    //int sellValue = 50;
-                    //if (_inventoryManager.Grass < sellValue)
-                    //    break;
-                    //_inventoryManager.SellGrass(sellValue);
-                    //_playerAudioController.PlayCahsBoxSound();
-                    //_playerUIContorller.PlayCollectAnimation(pos, typeOfItem);
-                    ////Add Money
-                    break;
-                }
-        }
+    //public void ManageInteraction(int value, TypeOfItem typeOfItem) {
+    //    switch (typeOfItem) {
+    //        case TypeOfItem.Grass: {
+    //                //_playerAudioController.PlayCutGrassSound();
+    //                //_playerAnimationContorller.CutGrass();
+    //                //_inventoryManager.AddGrass(value);
+    //                //_playerUIContorller.PlayCollectAnimation(pos, typeOfItem);
+    //                ////Add Grass to the inventory
+    //                break;
+    //            }
+    //        case TypeOfItem.Upgrade: {
+    //                if (Vector3.Distance(_playerInteractionHandler.transform.position, ) > _interactionDistance)
+    //                    break;
+    //                // Remove money
+    //                int upgrageValue = 5 * _playerInteractionHandler.ToolLvl;
+    //                if (_inventoryManager.Money < upgrageValue)
+    //                    break;
+    //                _playerAudioController.PlayUpgradeSound();
+    //                _inventoryManager.SpendMoney(upgrageValue);
+    //                _playerInteractionHandler.UpgrageTool();
+    //                _playerUIContorller.PlayCollectAnimation(_playerInteractionHandler.transform.position, typeOfItem);
+    //                _upgradeDeskHandler.ChangePrice(5 * _playerInteractionHandler.ToolLvl);
+    //                // Upgrade cutter
+    //                break;
+    //            }
+    //        case TypeOfItem.Casscashbox: {
+    //                ////Remove Grass
+    //                //int sellValue = 50;
+    //                //if (_inventoryManager.Grass < sellValue)
+    //                //    break;
+    //                //_inventoryManager.SellGrass(sellValue);
+    //                //_playerAudioController.PlayCahsBoxSound();
+    //                //_playerUIContorller.PlayCollectAnimation(pos, typeOfItem);
+    //                ////Add Money
+    //                break;
+    //            }
+    //    }
 
         // Debug.Log("Interaction Manager");
-    }
+    //}
 }

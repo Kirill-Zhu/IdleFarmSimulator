@@ -25,7 +25,7 @@ public class InteractableItem : MonoBehaviour, IInteractable {
                     break;
             }
             case TypeOfItem.Upgrade: {
-                    _interactionManager.ManageInteraction(_interactionValue, _typeOfItem);
+                    _interactionManager.ManageInteraction(_interactionValue, _typeOfItem, transform.position);
                     break;
             }
             case TypeOfItem.Casscashbox: {

@@ -21,9 +21,6 @@ public class PlayerUIContorller : MonoBehaviour
     public void PlayCollectAnimation(Vector3 pos, TypeOfItem typeOfItem) {
 
         _screenPos = Camera.main.WorldToScreenPoint(pos);
-        Debug.Log(_screenPos);
-        
-
         switch (typeOfItem) {
             case TypeOfItem.Grass: {
                     InstantiateUI(_sprites[0]);
@@ -40,7 +37,6 @@ public class PlayerUIContorller : MonoBehaviour
         }
     }
     void InstantiateUI(Sprite sprite) {
-        Debug.Log("InstantiateUI");
         for (int i = 0; i < _poolObjects.Count; i++) {
             if (_poolObjects[i].gameObject.activeInHierarchy)
                 continue;

@@ -5,7 +5,7 @@ public class MusicManager : MonoBehaviour
 {
     [SerializeField] private List<AudioClip> _musicTracks; 
     [SerializeField] private AudioSource _audioSource;  
-    private int currentTrackIndex = 0;
+    [SerializeField] private int currentTrackIndex = 0;
 
     void Start() {
         if (_musicTracks.Count > 0) {
@@ -34,6 +34,7 @@ public class MusicManager : MonoBehaviour
 
 
     void Update() {
+       
         if (!_audioSource.isPlaying && _audioSource.loop == false) {
             PlayNextTrack();
         }
